@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>가타카나 7일 완성</title>
-<meta name="claude:search" content="히라가나를 아는 한국어 사용자를 위한 가타카나 7일 학습 페이지. 매일 새 글자 그룹을 카드로 익히고, 단어를 읽고, 퀴즈로 확인한다. 진행 상황이 브라우저에 저장된다. 일본어 문자 학습 앱, 가나 연습장과 비슷하다.">
+<meta name="claude:search" content="히라가나를 아는 한국어 사용자를 위한 가타카나 7일 학습 페이지. 매일 글자 카드, 단어, 짧은 문장, 다섯 종류의 퀴즈와 틀린 글자 반복 복습을 제공한다. 진행 상황은 브라우저에 저장된다. 가나 연습장과 비슷하다.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>
 :root{--bg:#faf8f5;--card:#fff;--tx:#2a2622;--mu:#8a8178;--ac:#c2410c;--ac2:#fde8dc;--ok:#15803d;--ng:#b91c1c;--bd:#e7e1d9;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -12,21 +12,18 @@
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--tx);font-family:-apple-system,"Apple SD Gothic Neo","Noto Sans KR","Hiragino Sans","Noto Sans JP",sans-serif;line-height:1.5}
 main{max-width:720px;margin:0 auto;padding:16px}
-h1{font-size:22px;margin:4px 0}
-.sub{color:var(--mu);font-size:14px;margin:0 0 12px}
+h1{font-size:22px;margin:4px 0}h2{font-size:16px;margin:0 0 10px}
+.mu{color:var(--mu);font-size:13px}
 .tabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px}
-.tab{flex:1 0 auto;min-width:52px;border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:10px;padding:8px 6px;font-size:13px;cursor:pointer}
+.tab{flex:1 0 auto;min-width:48px;border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:10px;padding:8px 6px;font:inherit;font-size:14px;font-weight:700;cursor:pointer}
 .tab.on{background:var(--ac);color:#fff;border-color:var(--ac)}
-.tab b{display:block;font-size:15px}
 .bar{height:6px;background:var(--bd);border-radius:3px;margin:8px 0 14px;overflow:hidden}
 .bar i{display:block;height:100%;background:var(--ok);transition:width .3s}
 .box{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:14px;margin-bottom:14px}
-h2{font-size:16px;margin:0 0 10px}
-.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:10px}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:8px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:8px}
 .k{border:1px solid var(--bd);border-radius:12px;background:var(--bg);color:var(--tx);padding:10px 4px;text-align:center;cursor:pointer;font:inherit}
-.k .big{font-size:34px;line-height:1.2}
-.k .hi{font-size:13px;color:var(--mu)}
+.k .big{font-size:34px;line-height:1.2}.k .hi{font-size:13px;color:var(--mu)}
 .k .rd{font-size:13px;color:var(--ac);min-height:20px;font-weight:600}
 .k.hide .rd{visibility:hidden}.k.show .rd{visibility:visible}
 .btn{border:1px solid var(--ac);background:var(--ac);color:#fff;border-radius:10px;padding:9px 14px;font:inherit;font-size:14px;cursor:pointer}
@@ -35,19 +32,26 @@ h2{font-size:16px;margin:0 0 10px}
 .words{display:flex;flex-wrap:wrap;gap:8px}
 .w{border:1px solid var(--bd);border-radius:10px;padding:8px 12px;background:var(--bg);color:var(--tx);font:inherit;cursor:pointer;text-align:center}
 .w b{display:block;font-size:20px}.w span{font-size:12px;color:var(--mu)}
-.q{text-align:center}
-.q .big{font-size:72px;line-height:1.1;margin:6px 0}
+.s{border-top:1px solid var(--bd);padding:8px 0;cursor:pointer}.s b{font-size:18px;display:block}.s span{font-size:13px;color:var(--mu)}
+.s span.t{visibility:hidden}.s.on span.t{visibility:visible}
+.q{text-align:center}.q .big{font-size:60px;line-height:1.2;margin:6px 0}.q .big.sm{font-size:24px}
 .opts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
-.opt{border:1px solid var(--bd);background:var(--bg);color:var(--tx);border-radius:10px;padding:12px;font:inherit;font-size:16px;cursor:pointer}
+.opt{border:1px solid var(--bd);background:var(--bg);color:var(--tx);border-radius:10px;padding:12px;font:inherit;font-size:18px;cursor:pointer}
 .opt.ok{background:var(--ok);color:#fff;border-color:var(--ok)}.opt.ng{background:var(--ng);color:#fff;border-color:var(--ng)}
-.mu{color:var(--mu);font-size:13px}
-label.sw{font-size:14px;display:flex;gap:6px;align-items:center;cursor:pointer}
+label{display:flex;gap:8px;align-items:center;font-size:14px;padding:4px 0;cursor:pointer}
+details summary{cursor:pointer;font-weight:700}details ul{margin:8px 0 0;padding-left:18px;font-size:14px}
 </style>
 </head>
 <body>
 <main>
 <h1>가타카나 7일 완성</h1>
-<p class="sub">히라가나를 아는 분을 위해 짝이 되는 히라가나를 같이 보여줘요. 하루 15분이면 충분해요.</p>
+<p class="mu">히라가나를 아는 분을 위한 하루 15~20분 코스예요. 읽고, 쓰고, 소리 내고, 떠올리는 순서로 익혀요.</p>
+<details class="box"><summary>효과적으로 공부하는 법</summary><ul>
+<li><b>떠올리기</b>: 보고 읽기보다 가리고 떠올리는 쪽이 오래 남아요. 글자 카드의 읽기 숨기기를 켜 두세요.</li>
+<li><b>분산 반복</b>: 틀린 글자는 더 자주 나오고, 다음 날 퀴즈에도 다시 섞여요.</li>
+<li><b>단어 속에서</b>: 가타카나는 대부분 외래어예요. コーヒー를 커피로 알아채는 감각이 목표예요.</li>
+<li><b>소리 + 손</b>: 소리 내어 읽고 공책에 3번씩 써요. 눈으로만 보면 비슷한 글자가 잘 안 구분돼요.</li>
+<li><b>짧은 문장</b>: 문자 단계에서는 단어가 중심이고 문장은 맥락 확인용으로 짧게만 써요.</li></ul></details>
 <div class="tabs" id="tabs"></div>
 <div class="bar"><i id="pg"></i></div>
 <div id="view"></div>
@@ -55,78 +59,112 @@ label.sw{font-size:14px;display:flex;gap:6px;align-items:center;cursor:pointer}
 <script>
 const D=[
 {t:"ア행 · カ행",k:"ア a 아|イ i 이|ウ u 우|エ e 에|オ o 오|カ ka 카|キ ki 키|ク ku 쿠|ケ ke 케|コ ko 코",
- w:"ココア 코코아|ケーキ 케이크|キウイ 키위|コイン 동전",
- tip:"ウ와 ワ, カ와 力(한자)를 구분하세요. 가타카나는 길게 늘일 때 히라가나처럼 모음을 덧붙이지 않고 ー(막대)를 씁니다. 예: ケーキ"},
+ w:"ココア 코코아|ケーキ 케이크|キウイ 키위|オーケー 오케이|エコ 친환경",
+ s:"ココアとケーキをください。~코코아와 케이크 주세요.~ケーキ|キウイはおいしい。~키위는 맛있다.~キウイ",
+ tip:"ウ와 ワ, カ와 力(한자)를 구분하세요. 길게 읽을 때는 모음을 덧붙이지 않고 ー(막대)를 써요."},
 {t:"サ행 · タ행",k:"サ sa 사|シ shi 시|ス su 스|セ se 세|ソ so 소|タ ta 타|チ chi 치|ツ tsu 츠|テ te 테|ト to 토",
- w:"スキー 스키|タクシー 택시|テスト 테스트|サッカー 축구",
- tip:"シ와 ツ가 가장 헷갈려요. シ는 점 두 개가 옆으로 나란히(↘ 방향 획), ツ는 점 두 개가 위쪽에서 아래로 떨어져요. 작은 ッ는 받침처럼 한 박자 쉬는 촉음입니다."},
+ w:"スキー 스키|タクシー 택시|テスト 테스트|サッカー 축구|チケット 티켓|セット 세트",
+ s:"タクシーでいきます。~택시로 갑니다.~タクシー|チケットをかいました。~티켓을 샀어요.~チケット",
+ tip:"シ는 획이 옆으로 누워 있고 ツ는 위에서 아래로 떨어져요. 작은 ッ는 한 박자 쉬는 촉음이에요."},
 {t:"ナ행 · ハ행",k:"ナ na 나|ニ ni 니|ヌ nu 누|ネ ne 네|ノ no 노|ハ ha 하|ヒ hi 히|フ fu 후|ヘ he 헤|ホ ho 호",
- w:"ナイフ 나이프|ノート 노트|ヒーター 히터|ホテル 호텔",
- tip:"ヘ는 히라가나 へ와 거의 같아요. ヌ와 ス, ノ와 ソ·ン(다음 날 다시 나와요), ホ와 木(나무)를 비교해 보세요."},
+ w:"ノート 노트|ナイフ 나이프|ヒーター 히터|ネット 인터넷|ハート 하트|ニット 니트",
+ s:"ノートをかいました。~노트를 샀어요.~ノート|ネットでチケットをかう。~인터넷으로 티켓을 산다.~ネット",
+ tip:"ヘ는 히라가나 へ와 거의 같아요. ヌ와 ス, ノ와 ソ·ン을 비교하며 보세요."},
 {t:"マ행 · ヤ행 · ラ행",k:"マ ma 마|ミ mi 미|ム mu 무|メ me 메|モ mo 모|ヤ ya 야|ユ yu 유|ヨ yo 요|ラ ra 라|リ ri 리|ル ru 루|レ re 레|ロ ro 로",
- w:"ラーメン 라멘|ミルク 우유|マスク 마스크|レモン 레몬",
- tip:"ミ는 세 줄이 오른쪽 아래로 향하고, シ·ツ와 방향이 달라요. ロ는 한자 口(입)와 모양이 같지만 쓰임이 달라요. ラ행은 영어 L과 R 사이의 소리입니다."},
+ w:"ホテル 호텔|メモ 메모|ミルク 우유|マスク 마스크|ルール 규칙|ロケット 로켓",
+ s:"ホテルでミルクをのむ。~호텔에서 우유를 마신다.~ミルク|マスクをかいました。~마스크를 샀어요.~マスク",
+ tip:"ミ는 세 줄이 오른쪽 아래로 향해요. ロ는 한자 口(입)와 같은 모양이에요. ラ행은 L과 R 사이 소리예요."},
 {t:"ワ행 · ン · 탁음 ガ·ザ",k:"ワ wa 와|ヲ wo 오|ン n 응|ガ ga 가|ギ gi 기|グ gu 구|ゲ ge 게|ゴ go 고|ザ za 자|ジ ji 지|ズ zu 즈|ゼ ze 제|ゾ zo 조",
- w:"ワイン 와인|ゲーム 게임|ガス 가스|ピザ 피자",
- tip:"ン은 ソ와 닮았어요. ン은 점이 왼쪽 위, 획이 아래에서 위로 올라가고(↗), ソ는 점이 위, 획이 위에서 아래로 내려갑니다. 탁음은 글자 오른쪽 위의 점 두 개(゛)로 표시해요."},
+ w:"ラーメン 라멘|ワイン 와인|ゲーム 게임|ゴルフ 골프|ゼロ 제로|ギター 기타",
+ s:"ラーメンをたべました。~라멘을 먹었어요.~ラーメン|ゲームがすきです。~게임을 좋아해요.~ゲーム",
+ tip:"ン은 점이 왼쪽 위에서 시작해 아래에서 위로(↗), ソ는 위에서 아래로 내려와요. 탁음은 오른쪽 위 점 두 개(゛)예요."},
 {t:"ダ행 · バ행 · パ행",k:"ダ da 다|デ de 데|ド do 도|バ ba 바|ビ bi 비|ブ bu 부|ベ be 베|ボ bo 보|パ pa 파|ピ pi 피|プ pu 푸|ペ pe 페|ポ po 포",
- w:"ダンス 댄스|バス 버스|パン 빵|ビール 맥주",
- tip:"゛은 점 두 개, ゜(반탁음)은 동그라미예요. ハ행에 붙이면 バ행(゛)과 パ행(゜)이 됩니다. 앞에서 배운 ハ행과 짝지어 외워요."},
-{t:"요음 · 외래어 조합",k:"キャ kya 캬|キュ kyu 큐|キョ kyo 쿄|シャ sha 샤|シュ shu 슈|ショ sho 쇼|チャ cha 챠|チュ chu 츄|チョ cho 쵸|ジャ ja 쟈|ジュ ju 쥬|ジョ jo 죠|リャ rya 랴|ティ ti 티|ディ di 디|ファ fa 파|フィ fi 피|ウェ we 웨|チェ che 체|シェ she 셰",
- w:"パーティー 파티|コーヒー 커피|ファイル 파일|ハンバーガー 햄버거|スマートフォン 스마트폰",
- tip:"작게 쓴 ャュョ는 앞 글자와 합쳐 한 박자로 읽어요. 외래어 소리를 나타내는 ティ·ファ·ウェ 같은 조합은 가타카나에만 있어요. 마지막 날은 전체 복습 퀴즈로 마무리하세요."}
+ w:"ビール 맥주|パン 빵|バス 버스|ドア 문|ピザ 피자|ペン 펜",
+ s:"バスでパンをたべる。~버스에서 빵을 먹는다.~パン|ビールとピザをください。~맥주와 피자 주세요.~ピザ",
+ tip:"ハ행에 ゛을 붙이면 バ행, ゜(동그라미)를 붙이면 パ행이에요. ハ행과 짝지어 외워요."},
+{t:"요음 · 외래어 조합",k:"キャ kya 캬|キュ kyu 큐|キョ kyo 쿄|シャ sha 샤|シュ shu 슈|ショ sho 쇼|チャ cha 챠|チュ chu 츄|チョ cho 쵸|ジャ ja 쟈|ジュ ju 쥬|ジョ jo 죠|ティ ti 티|ディ di 디|ファ fa 파|フィ fi 피|ウェ we 웨|チェ che 체|シェ she 셰",
+ w:"コーヒー 커피|ジュース 주스|シャツ 셔츠|チョコレート 초콜릿|パーティー 파티|ファイル 파일|ハンバーガー 햄버거|スマホ 스마트폰",
+ s:"コーヒーとチョコレートをください。~커피와 초콜릿 주세요.~チョコレート|パーティーでハンバーガーをたべた。~파티에서 햄버거를 먹었다.~ハンバーガー",
+ tip:"작은 ャュョ는 앞 글자와 합쳐 한 박자로 읽어요. ティ·ファ·ウェ 같은 조합은 가타카나에만 있어요. 오늘은 전체 복습도 꼭 해 보세요."}
 ];
+const STEPS=["글자 카드를 소리 내어 읽기","공책에 글자마다 3번씩 쓰기","단어 소리 내어 읽기","문장 읽고 뜻 확인하기","퀴즈 80점 이상"];
+const SIM=["シツソン","ウワ","ヌスフ","コユ","ナメ","ノメ","チテ","クタ","マヌ","ホボ","ハバパ"];
 const H=s=>s.replace(/[\u30A1-\u30F6]/g,c=>String.fromCharCode(c.charCodeAt(0)-96));
 const P=D.map(d=>d.k.split("|").map(x=>{const a=x.split(" ");return{k:a[0],r:a[1],h:a[2]}}));
-let day=0,hide=false,S={done:[],best:{}},Q=null;
-try{const j=JSON.parse(localStorage.getItem("kata7")||"null");if(j)S=j}catch(e){}
-function save(){try{localStorage.setItem("kata7",JSON.stringify(S))}catch(e){}}
-function say(t){try{const u=new SpeechSynthesisUtterance(t);u.lang="ja-JP";u.rate=.8;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
-function pool(all){return all?P.slice(0,day+1).flat():P[day]}
-function sh(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+const WD=D.map(d=>d.w.split("|").map(x=>{const a=x.split(" ");return{j:a[0],m:a[1]}}));
+const SN=D.map(d=>d.s.split("|").map(x=>{const a=x.split("~");return{j:a[0],m:a[1],b:a[2]}}));
+let day=0,hide=true,S={st:{},lv:{},miss:{},best:{}},Q=null;
+try{const j=JSON.parse(localStorage.getItem("kata7v2")||"null");if(j)S=j}catch(e){}
+const save=()=>{try{localStorage.setItem("kata7v2",JSON.stringify(S))}catch(e){}};
+const say=t=>{try{const u=new SpeechSynthesisUtterance(t);u.lang="ja-JP";u.rate=.8;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}};
+const sh=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const st=d=>S.st[d]||(S.st[d]=[0,0,0,0,0]);
+const full=d=>st(d).every(x=>x);
 function tabs(){
- document.getElementById("tabs").innerHTML=D.map((d,i)=>`<button class="tab ${i==day?"on":""}" onclick="go(${i})"><b>${S.done.includes(i)?"✓":"D"+(i+1)}</b>${S.done.includes(i)?"Day "+(i+1):""}</button>`).join("");
- document.getElementById("pg").style.width=(S.done.length/7*100)+"%";
+ document.getElementById("tabs").innerHTML=D.map((d,i)=>`<button class="tab ${i==day?"on":""}" onclick="go(${i})">${full(i)?"✓":"D"+(i+1)}</button>`).join("");
+ document.getElementById("pg").style.width=(D.filter((d,i)=>full(i)).length/7*100)+"%";
 }
-function go(i){day=i;Q=null;render()}
+const go=i=>{day=i;Q=null;render()};
+const pick=(a,n)=>sh(a).slice(0,n);
+const cumC=()=>P.slice(0,day+1).flat(), cumW=()=>WD.slice(0,day+1).flat(), cumS=()=>SN.slice(0,day+1).flat();
 function render(){
- tabs();const d=D[day];
+ tabs();const d=D[day],s=st(day);
  const cells=P[day].map((c,i)=>`<button class="k ${hide?"hide":"show"}" onclick="flip(this,${i})"><div class="big">${c.k}</div><div class="hi">${H(c.k)}</div><div class="rd">${c.h} · ${c.r}</div></button>`).join("");
- const ws=d.w.split("|").map(x=>{const a=x.split(" ");return `<button class="w" onclick="say('${a[0]}')"><b>${a[0]}</b><span>${a[1]} 🔊</span></button>`}).join("");
+ const ws=WD[day].map(w=>`<button class="w" onclick="say('${w.j}')"><b>${w.j}</b><span>${w.m} 🔊</span></button>`).join("");
+ const ss=SN[day].map(x=>`<div class="s" onclick="this.classList.toggle('on');say('${x.j}')"><b>${x.j}</b><span class="t">${x.m}</span> <span>(눌러서 뜻 확인 · 소리)</span></div>`).join("");
+ const wk=Object.entries(S.miss).filter(e=>e[1]>0).sort((a,b)=>b[1]-a[1]).slice(0,6);
  document.getElementById("view").innerHTML=`
  <div class="box"><h2>Day ${day+1} · ${d.t}</h2>
- <div class="row"><label class="sw"><input type="checkbox" ${hide?"checked":""} onchange="hide=this.checked;render()"> 읽기 숨기기 (눌러서 확인)</label></div>
- <div class="grid">${cells}</div>
- <p class="mu">카드를 누르면 소리가 나고, 아래 작은 글자는 짝이 되는 히라가나예요.</p></div>
+ ${STEPS.map((x,i)=>`<label><input type="checkbox" ${s[i]?"checked":""} onchange="stp(${i},this.checked)">${i+1}. ${x}</label>`).join("")}</div>
+ <div class="box"><h2>① 글자 카드</h2>
+ <div class="row"><label><input type="checkbox" ${hide?"checked":""} onchange="hide=this.checked;render()">읽기 숨기기 (먼저 떠올려 보고 눌러서 확인)</label></div>
+ <div class="grid">${cells}</div><p class="mu">작은 글자는 짝이 되는 히라가나예요. 카드를 누르면 소리가 나요.</p></div>
  <div class="box"><h2>헷갈리는 포인트</h2><div class="tip">${d.tip}</div></div>
- <div class="box"><h2>오늘의 단어</h2><div class="words">${ws}</div></div>
+ <div class="box"><h2>③ 오늘의 단어</h2><div class="words">${ws}</div></div>
+ <div class="box"><h2>④ 짧은 문장</h2>${ss}</div>
  <div class="box" id="qz"></div>
- <div class="box"><button class="btn ${S.done.includes(day)?"o":""}" onclick="fin()">${S.done.includes(day)?"✓ 완료 취소":"오늘 학습 완료"}</button>
- <span class="mu"> 완료 ${S.done.length}/7일</span></div>`;
+ ${wk.length?`<div class="box"><h2>자주 틀리는 글자</h2><p>${wk.map(e=>`${e[0]} (${H(e[0])}) ${e[1]}회`).join(" · ")}</p><button class="btn o" onclick="sq('weak')">약점 복습 퀴즈</button></div>`:""}`;
  qHome();
 }
-function flip(el,i){const c=P[day][i];say(c.k);if(hide)el.classList.toggle("show")}
-function fin(){const i=S.done.indexOf(day);i<0?S.done.push(day):S.done.splice(i,1);save();render()}
+function stp(i,v){st(day)[i]=v?1:0;save();tabs()}
+function flip(el,i){say(P[day][i].k);if(hide)el.classList.toggle("show")}
 function qHome(){
  const b=S.best[day];
- document.getElementById("qz").innerHTML=`<h2>퀴즈</h2><div class="row"><button class="btn" onclick="sq(false)">오늘 글자 퀴즈</button>${day>0?`<button class="btn o" onclick="sq(true)">누적 복습 퀴즈</button>`:""}</div><div class="mu">${b!=null?"오늘 최고 점수 "+b+"점":"10문제, 카타카나를 보고 읽는 법을 고르세요."}</div>`;
+ document.getElementById("qz").innerHTML=`<h2>⑤ 퀴즈 (읽기·글자 찾기·듣기·단어·빈칸)</h2><div class="row"><button class="btn" onclick="sq('today')">오늘 퀴즈</button>${day>0?`<button class="btn o" onclick="sq('all')">누적 복습</button>`:""}</div><div class="mu">${b!=null?"오늘 최고 점수 "+b+"점 · ":""}12문제, 틀린 글자는 더 자주 나와요.</div>`;
 }
-function sq(all){const p=pool(all);Q={p,all,items:sh(p).slice(0,10),i:0,s:0,w:[]};showQ()}
+function wsel(a){const w=a.map(c=>1+(5-Math.min(5,S.lv[c.k]||0))+2*(S.miss[c.k]||0));let r=Math.random()*w.reduce((x,y)=>x+y,0);for(let i=0;i<a.length;i++){r-=w[i];if(r<=0)return a[i]}return a[0]}
+function simOpts(c,pool){const g=SIM.find(s=>s.includes(c.k[0]))||"";const near=pool.filter(x=>x.k!==c.k&&g.includes(x.k[0]));const rest=pool.filter(x=>x.k!==c.k&&!near.includes(x));return [c,...pick(near,2),...pick(rest,3-Math.min(2,near.length))].slice(0,4)}
+function mk(mode){
+ const pool=mode==="all"?cumC():mode==="weak"?cumC().concat(P.slice(day+1).flat()).filter(c=>S.miss[c.k]>0):P[day];
+ const ap=cumC(),aw=cumW(),as=mode==="all"?cumS():SN[day];
+ const c=wsel(pool.length?pool:P[day]);const t=Math.floor(Math.random()*5);
+ const O=(arr,key,ok)=>sh(arr).map(x=>({t:key(x),ok:ok(x)}));
+ if(t==0){const o=pick(ap.filter(x=>x.k!==c.k),3).concat(c);return{c,big:c.k,ask:"읽는 법은?",o:O(o,x=>x.h+" ("+x.r+")",x=>x===c)}}
+ if(t==1){return{c,big:c.h+" ("+c.r+")",sm:1,ask:"해당하는 가타카나는?",o:O(simOpts(c,ap),x=>x.k,x=>x===c)}}
+ if(t==2){return{c,speak:c.k,big:"🔊",ask:"들은 소리의 글자는?",o:O(simOpts(c,ap),x=>x.k,x=>x===c)}}
+ if(t==3){const w=wsel0(as.length?(mode==="all"?aw:WD[day]):aw);const o=pick(aw.filter(x=>x.m!==w.m),3).concat(w);return{big:w.j,speak:w.j,sm:1,ask:"뜻은?",o:O(o,x=>x.m,x=>x===w)}}
+ const s=sh(as)[0],w=aw.find(x=>x.j===s.b);const o=pick(aw.filter(x=>x.j!==s.b),3).concat(w);
+ return{big:s.j.replace(s.b,"＿＿＿"),sm:1,ask:"빈칸에 들어갈 말은? ("+s.m+")",o:O(o,x=>x.j,x=>x===w)}
+}
+const wsel0=a=>sh(a)[0];
+function sq(mode){Q={mode,i:0,s:0,w:[],n:12};showQ()}
 function showQ(){
  const el=document.getElementById("qz");
- if(Q.i>=Q.items.length){
-  const sc=Math.round(Q.s/Q.items.length*100);
-  if(!Q.all&&(S.best[day]==null||sc>S.best[day])){S.best[day]=sc;save()}
-  el.innerHTML=`<h2>결과: ${Q.s}/${Q.items.length}</h2><div class="mu">${Q.w.length?"틀린 글자: "+Q.w.map(c=>c.k+" ("+c.h+")").join(", "):"전부 맞았어요!"}</div><div class="row" style="margin-top:10px"><button class="btn" onclick="sq(${Q.all})">다시 풀기</button><button class="btn o" onclick="qHome()">닫기</button></div>`;return}
- const it=Q.items[Q.i],allp=P.slice(0,day+1).flat().filter(c=>c.h!==it.h);
- const ch=sh([it,...sh(allp).slice(0,3)]);
- el.innerHTML=`<div class="q"><div class="mu">${Q.i+1} / ${Q.items.length}</div><div class="big">${it.k}</div><button class="btn o" onclick="say('${it.k}')">🔊</button><div class="opts">${ch.map(c=>`<button class="opt" data-ok="${c.h===it.h?1:0}" onclick="ans(this)">${c.h} (${c.r})</button>`).join("")}</div></div>`;
+ if(Q.i>=Q.n){
+  const sc=Math.round(Q.s/Q.n*100);
+  if(Q.mode==="today"){if(S.best[day]==null||sc>S.best[day])S.best[day]=sc;if(sc>=80)st(day)[4]=1}
+  save();render();
+  document.getElementById("qz").innerHTML=`<h2>결과: ${Q.s}/${Q.n} (${sc}점)</h2><p class="mu">${Q.w.length?"틀린 글자: "+Q.w.join(", "):"전부 맞았어요!"}${sc>=80&&Q.mode==="today"?" 5단계가 체크됐어요.":""}</p><div class="row"><button class="btn" onclick="sq('${Q.mode}')">다시 풀기</button><button class="btn o" onclick="qHome()">닫기</button></div>`;return}
+ Q.cur=mk(Q.mode);const q=Q.cur;
+ el.innerHTML=`<div class="q"><div class="mu">${Q.i+1} / ${Q.n} · ${q.ask}</div><div class="big ${q.sm?"sm":""}" ${q.speak?`onclick="say('${q.speak}')" style="cursor:pointer"`:""}>${q.big}</div><div class="opts">${q.o.map((x,i)=>`<button class="opt" onclick="ans(${i},this)">${x.t}</button>`).join("")}</div></div>`;
+ if(q.speak)say(q.speak);
 }
-function ans(b){
- const ok=b.dataset.ok==="1";const it=Q.items[Q.i];
- document.querySelectorAll(".opt").forEach(o=>{o.disabled=true;if(o.dataset.ok==="1")o.classList.add("ok")});
- if(ok)Q.s++;else{b.classList.add("ng");Q.w.push(it)}
- setTimeout(()=>{Q.i++;showQ()},ok?600:1200);
+function ans(i,b){
+ const q=Q.cur,ok=q.o[i].ok;
+ document.querySelectorAll(".opt").forEach((o,j)=>{o.disabled=true;if(q.o[j].ok)o.classList.add("ok")});
+ if(q.c){const k=q.c.k;if(ok){S.lv[k]=(S.lv[k]||0)+1}else{S.lv[k]=0;S.miss[k]=(S.miss[k]||0)+1;Q.w.push(k+"("+q.c.h+")")}}
+ if(ok)Q.s++;else{b.classList.add("ng");if(!q.c)Q.w.push(q.big)}
+ setTimeout(()=>{Q.i++;showQ()},ok?600:1300);
 }
 render();
 </script>
